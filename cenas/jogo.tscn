@@ -1,0 +1,137 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://scripts/entidades/arena.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/efeitos.gd" id="2"]
+[ext_resource type="PackedScene" path="res://cenas/jogador.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://cenas/hud.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/sistemas/partida.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/sistemas/ondas.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/sistemas/coleta.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/sistemas/progressao.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/sistemas/gemas.gd" id="9"]
+[ext_resource type="PackedScene" path="res://cenas/residuo.tscn" id="10"]
+[ext_resource type="Script" path="res://scripts/sistemas/upgrades.gd" id="11"]
+[ext_resource type="PackedScene" path="res://cenas/tela_cartas.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://cenas/pausa.tscn" id="13"]
+[ext_resource type="Script" path="res://scripts/sistemas/triagem.gd" id="14"]
+[ext_resource type="PackedScene" path="res://cenas/triagem.tscn" id="16"]
+[ext_resource type="Script" path="res://scripts/ui/impacto.gd" id="15"]
+[ext_resource type="Script" path="res://scripts/ui/mundo_pixel.gd" id="17"]
+[ext_resource type="Script" path="res://scripts/sistemas/itens.gd" id="18"]
+[ext_resource type="Script" path="res://scripts/sistemas/ecopontos.gd" id="19"]
+[ext_resource type="Script" path="res://scripts/sistemas/bueiros.gd" id="20"]
+[ext_resource type="Script" path="res://scripts/sistemas/chefes.gd" id="21"]
+[ext_resource type="Script" path="res://scripts/sistemas/pets.gd" id="22"]
+[ext_resource type="Script" path="res://scripts/sistemas/ciclo_dia.gd" id="23"]
+[ext_resource type="Script" path="res://scripts/sistemas/ciclistas.gd" id="24"]
+
+[node name="Jogo" type="Node2D"]
+
+[node name="Arena" type="Node2D" parent="." node_paths=PackedStringArray("camada_frente") groups=["mundo_pixel", "chao_mundo"]]
+script = ExtResource("1")
+camada_frente = NodePath("../FrenteCenario")
+
+[node name="Mapa" type="Node2D" parent="." groups=["mundo_pixel", "luz_entidades"]]
+
+[node name="Gemas" type="Node2D" parent="." groups=["mundo_pixel", "luz_entidades"]]
+
+[node name="Residuos" type="Node2D" parent="." groups=["mundo_pixel", "luz_entidades"]]
+
+[node name="Fauna" type="Node2D" parent="." groups=["mundo_pixel", "luz_entidades"]]
+
+[node name="Jogador" parent="." groups=["tela_cheia", "luz_entidades"] instance=ExtResource("3")]
+position = Vector2(1280, 1072)
+
+[node name="FrenteCenario" type="Node2D" parent="." groups=["tela_cheia"]]
+
+[node name="Arsenal" type="Node2D" parent="." groups=["mundo_pixel"]]
+
+[node name="Projeteis" type="Node2D" parent="." groups=["mundo_pixel"]]
+
+[node name="Efeitos" type="Node2D" parent="." groups=["tela_cheia"]]
+script = ExtResource("2")
+
+[node name="TextosMapa" type="Node2D" parent="." groups=["tela_cheia"]]
+
+[node name="Sistemas" type="Node" parent="."]
+
+[node name="Partida" type="Node" parent="Sistemas"]
+script = ExtResource("5")
+
+[node name="Ondas" type="Node" parent="Sistemas" node_paths=PackedStringArray("camada_residuos", "jogador", "partida")]
+script = ExtResource("6")
+residuo_cena = ExtResource("10")
+camada_residuos = NodePath("../../Residuos")
+jogador = NodePath("../../Jogador")
+partida = NodePath("../Partida")
+
+[node name="Coleta" type="Node" parent="Sistemas"]
+script = ExtResource("7")
+
+[node name="Progressao" type="Node" parent="Sistemas"]
+script = ExtResource("8")
+
+[node name="Gemas" type="Node" parent="Sistemas" node_paths=PackedStringArray("jogador", "camada_gemas")]
+script = ExtResource("9")
+jogador = NodePath("../../Jogador")
+camada_gemas = NodePath("../../Gemas")
+
+[node name="Upgrades" type="Node" parent="Sistemas" node_paths=PackedStringArray("jogador", "arsenal", "camada_projeteis")]
+script = ExtResource("11")
+jogador = NodePath("../../Jogador")
+arsenal = NodePath("../../Arsenal")
+camada_projeteis = NodePath("../../Projeteis")
+
+[node name="Triagem" type="Node" parent="Sistemas" node_paths=PackedStringArray("jogador", "partida")]
+script = ExtResource("14")
+jogador = NodePath("../../Jogador")
+partida = NodePath("../Partida")
+
+[node name="Itens" type="Node" parent="Sistemas"]
+script = ExtResource("18")
+
+[node name="Ecopontos" type="Node" parent="Sistemas" node_paths=PackedStringArray("jogador", "camada_mapa", "camada_textos")]
+script = ExtResource("19")
+jogador = NodePath("../../Jogador")
+camada_mapa = NodePath("../../Mapa")
+camada_textos = NodePath("../../TextosMapa")
+
+[node name="Bueiros" type="Node" parent="Sistemas" node_paths=PackedStringArray("jogador", "camada_mapa", "ecopontos")]
+script = ExtResource("20")
+jogador = NodePath("../../Jogador")
+camada_mapa = NodePath("../../Mapa")
+ecopontos = NodePath("../Ecopontos")
+
+[node name="Chefes" type="Node" parent="Sistemas" node_paths=PackedStringArray("camada_residuos", "jogador", "partida")]
+script = ExtResource("21")
+residuo_cena = ExtResource("10")
+camada_residuos = NodePath("../../Residuos")
+jogador = NodePath("../../Jogador")
+partida = NodePath("../Partida")
+
+[node name="Pets" type="Node" parent="Sistemas" node_paths=PackedStringArray("jogador", "camada")]
+script = ExtResource("22")
+jogador = NodePath("../../Jogador")
+camada = NodePath("../../Fauna")
+
+[node name="CicloDia" type="Node" parent="Sistemas"]
+script = ExtResource("23")
+
+[node name="Ciclistas" type="Node" parent="Sistemas"]
+script = ExtResource("24")
+
+[node name="Impacto" type="Node" parent="." node_paths=PackedStringArray("jogador")]
+script = ExtResource("15")
+jogador = NodePath("../Jogador")
+
+[node name="MundoPixel" type="CanvasLayer" parent="." node_paths=PackedStringArray("jogador")]
+script = ExtResource("17")
+jogador = NodePath("../Jogador")
+
+[node name="Hud" parent="." instance=ExtResource("4")]
+
+[node name="TelaTriagem" parent="." instance=ExtResource("16")]
+
+[node name="TelaCartas" parent="." instance=ExtResource("12")]
+
+[node name="Pausa" parent="." instance=ExtResource("13")]

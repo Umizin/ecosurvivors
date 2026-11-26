@@ -1,0 +1,12 @@
+# Godot 4+ (padrão oficial)
+.godot/
+/android/
+
+# Builds exportados
+build/
+*.exe
+*.pck
+
+# Sistema
+.DS_Store
+Thumbs.db

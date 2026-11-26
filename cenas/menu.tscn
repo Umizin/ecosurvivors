@@ -1,0 +1,154 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/menu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/controle_volume.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/cenario_menu.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/ui/desfile_menu.gd" id="4"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Cenario" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="CorCeu" type="ColorRect" parent="Cenario"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CorChao" type="ColorRect" parent="Cenario"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Palco" type="Control" parent="Cenario"]
+clip_contents = true
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Fundo" type="Sprite2D" parent="Cenario/Palco"]
+centered = false
+
+[node name="Nuvens" type="Node2D" parent="Cenario/Palco"]
+
+[node name="Desfile" type="Node2D" parent="Cenario/Palco"]
+script = ExtResource("4")
+
+[node name="Logo" type="Sprite2D" parent="Cenario/Palco"]
+
+[node name="TituloReserva" type="Label" parent="Cenario"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 140.0
+grow_horizontal = 2
+text = "Lixo Survivors"
+horizontal_alignment = 1
+
+[node name="Info" type="VBoxContainer" parent="."]
+layout_mode = 0
+
+[node name="Moedas" type="HBoxContainer" parent="Info"]
+layout_mode = 2
+
+[node name="Icone" type="TextureRect" parent="Info/Moedas"]
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Valor" type="Label" parent="Info/Moedas"]
+layout_mode = 2
+text = "0 moedas"
+
+[node name="Album" type="Label" parent="Info"]
+layout_mode = 2
+text = "Álbum 0/0"
+
+[node name="Botoes" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Jogar" type="Button" parent="Botoes"]
+layout_mode = 2
+text = "Jogar"
+
+[node name="Loja" type="Button" parent="Botoes"]
+layout_mode = 2
+text = "Loja"
+
+[node name="Album" type="Button" parent="Botoes"]
+layout_mode = 2
+text = "Álbum"
+
+[node name="Instrucoes" type="Button" parent="Botoes"]
+layout_mode = 2
+text = "Instruções"
+
+[node name="Opcoes" type="Button" parent="Botoes"]
+layout_mode = 2
+text = "Opções"
+
+[node name="Sair" type="Button" parent="Botoes"]
+layout_mode = 2
+text = "Sair"
+
+[node name="PainelOpcoes" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Caixa" type="VBoxContainer" parent="PainelOpcoes"]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="PainelOpcoes/Caixa"]
+layout_mode = 2
+text = "Opções"
+horizontal_alignment = 1
+
+[node name="Volume" type="HBoxContainer" parent="PainelOpcoes/Caixa"]
+layout_mode = 2
+script = ExtResource("2")
+
+[node name="Fechar" type="Button" parent="PainelOpcoes/Caixa"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Fechar"
+
+[node name="Cortina" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,7 @@
+Flowerbed Fields [Loop] (flowerbed_fields.ogg)
+Autor: Zane Little Music
+Página: https://opengameart.org/content/flowerbed-fields-loop
+Licença: CC0 1.0 (domínio público) - https://creativecommons.org/publicdomain/zero/1.0/
+Baixado em 2026-11-22 pelo agent arte-audio-creditos. Arquivo original, sem alteração.
+Uso no jogo: cópia idêntica em assets/audio/musica/menu.ogg (música do menu, em loop).
+Descrição do autor: "A cute chiptune loop to get an adventure started!" 105,9 s, estéreo 44,1 kHz.

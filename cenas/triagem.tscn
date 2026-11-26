@@ -1,0 +1,170 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/tela_triagem.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="FundoBalao"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.85, 0.15, 0.15, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="EnchimentoTempo"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TelaTriagem" type="CanvasLayer"]
+process_mode = 3
+layer = 6
+script = ExtResource("1")
+
+[node name="Fundo" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.1, 0.18, 0.88)
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Caixa" type="VBoxContainer" parent="Centro"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Topo" type="HBoxContainer" parent="Centro/Caixa"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Centro/Caixa/Topo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 40
+text = "TRIAGEM!"
+
+[node name="Contador" type="Label" parent="Centro/Caixa/Topo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "1/3"
+
+[node name="Combo" type="Label" parent="Centro/Caixa/Topo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 26
+text = ""
+
+[node name="Dica" type="Label" parent="Centro/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+
+[node name="Palco" type="Control" parent="Centro/Caixa"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Aura" type="Panel" parent="Centro/Caixa/Palco"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Item" type="TextureRect" parent="Centro/Caixa/Palco"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Medalha" type="TextureRect" parent="Centro/Caixa/Palco"]
+visible = false
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Resumo" type="Label" parent="Centro/Caixa/Palco"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 56
+text = "3/4!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Nome" type="Label" parent="Centro/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Item"
+horizontal_alignment = 1
+
+[node name="BarraTempo" type="ProgressBar" parent="Centro/Caixa"]
+custom_minimum_size = Vector2(520, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/fill = SubResource("EnchimentoTempo")
+max_value = 1.0
+step = 0.0
+value = 1.0
+show_percentage = false
+
+[node name="Balao" type="PanelContainer" parent="Centro/Caixa"]
+custom_minimum_size = Vector2(900, 78)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("FundoBalao")
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Balao"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Lixeiras" type="HBoxContainer" parent="Centro/Caixa"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1

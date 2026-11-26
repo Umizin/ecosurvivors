@@ -1,0 +1,76 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pausa.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/controle_volume.gd" id="2"]
+
+[node name="Pausa" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1")
+
+[node name="Fundo" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.04, 0.1, 0.92)
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Caixa" type="VBoxContainer" parent="Centro"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Titulo" type="Label" parent="Centro/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 56
+text = "Pausado"
+horizontal_alignment = 1
+
+[node name="Continuar" type="Button" parent="Centro/Caixa"]
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "Continuar (ESC)"
+
+[node name="Instrucoes" type="Button" parent="Centro/Caixa"]
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "Instruções"
+
+[node name="TextoInstrucoes" type="Label" parent="Centro/Caixa"]
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "• Ande (WASD/setas) e sobreviva 5 minutos. Suas armas atacam sozinhas.
+• Lixo destruído vai para a SACOLA. Lixo que encosta em você ou que a maré leva para a lagoa sobe a Poluição.
+• Subiu de nível: TRIAGEM! Aperte a lixeira certa de cada item (1 a 6 ou clique) antes do tempo.
+• Errou ou demorou: a Poluição sobe. Triagem perfeita = 2 cartas; muitos erros = só 2 opções.
+• Acertos seguidos fazem COMBO: as gemas do combate valem mais. DOURADO acertado = JACKPOT!"
+autowrap_mode = 2
+
+[node name="Volume" type="HBoxContainer" parent="Centro/Caixa"]
+layout_mode = 2
+script = ExtResource("2")
+
+[node name="Menu" type="Button" parent="Centro/Caixa"]
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "Voltar ao menu"

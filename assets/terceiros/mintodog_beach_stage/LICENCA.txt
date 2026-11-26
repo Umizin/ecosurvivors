@@ -1,0 +1,7 @@
+Beach Stage (beach_stage_bpm128.ogg)
+Autor: MintoDog
+Página: https://opengameart.org/content/beach-stage
+Licença: CC0 1.0 (domínio público) - https://creativecommons.org/publicdomain/zero/1.0/
+Baixado em 2026-11-22 pelo agent arte-audio-creditos. Arquivo original, sem alteração.
+Uso no jogo: cópia idêntica em assets/audio/musica/jogo.ogg (música da partida, em loop).
+Descrição do autor: "8bit music for action game. This music is loopable." 128 BPM, 67,5 s, estéreo 44,1 kHz.

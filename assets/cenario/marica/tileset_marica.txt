@@ -1,0 +1,49 @@
+# tileset_marica.png: tiles 32x32, 8 colunas. indice = linha*8 + coluna
+# 2a versao (2026-11-24, tools/pixelart/marica_v2.py). Indices 0-27 iguais aos da 1a versao;
+# 28-31 sao NOVOS (variacoes para quebrar a repeticao).
+# indice  coluna,linha  nome
+  0     0,0          lagoa_0
+  1     1,0          lagoa_1
+  2     2,0          lagoa_2
+  3     3,0          lagoa_3
+  4     4,0          beira_lagoa
+  5     5,0          areia_molhada
+  6     6,0          areia_1
+  7     7,0          areia_2
+  8     0,1          areia_3
+  9     1,1          quadra_h
+ 10     2,1          quadra_v
+ 11     3,1          quadra_canto_se
+ 12     4,1          quadra_canto_sd
+ 13     5,1          quadra_canto_ie
+ 14     6,1          quadra_canto_id
+ 15     7,1          quadra_t_cima
+ 16     0,2          meio_fio_areia
+ 17     1,2          calcadao_1
+ 18     2,2          calcadao_2
+ 19     3,2          ciclovia_faixa
+ 20     4,2          ciclovia_lisa
+ 21     5,2          ciclovia_borda_cima
+ 22     6,2          ciclovia_borda_baixo
+ 23     7,2          ciclovia_bicicleta
+ 24     0,3          meio_fio_rua
+ 25     1,3          asfalto
+ 26     2,3          asfalto_faixa
+ 27     3,3          grama
+ 28     4,3          areia_4
+ 29     5,3          calcadao_3
+ 30     6,3          grama_2
+ 31     7,3          asfalto_remendo
+
+# Variacoes que se misturam sem emenda (sortear por celula):
+#   lagoa: 0,1,2,3      areia: 6,7,8,28      calcadao: 17,18,29
+#   grama: 27,30        asfalto: 25,31
+# Animados (arquivos separados, quadros 32x32):
+# lagoa_anim.png        = lagoa_0 cintilando (4 quadros em tira 128x32)
+# lagoa_var_anim.png    = NOVO: as 4 variacoes da lagoa animadas, 4 linhas (variacao) x 4
+#                         colunas (quadro) = 128x128. Sortear a linha por celula.
+# beira_lagoa_anim.png  = beira_lagoa com a espuma indo e voltando (4 quadros 128x32)
+# Ordem sugerida do mapa (de cima para baixo): montanhas_fundo (parallax) > lagoa >
+# beira_lagoa > areia_molhada > areia (quadras com quadra_*) > meio_fio_areia >
+# calcadao (letreiro_marica por cima) > ciclovia_borda_cima > ciclovia_faixa >
+# ciclovia_borda_baixo > meio_fio_rua > asfalto_faixa > asfalto

@@ -1,0 +1,116 @@
+Evidência de simulações automatizadas — EcoSurvivors
+Data: 2026-11-26
+Motor: Godot 4.3.stable.official.77dcf97d8
+Script existente: tests/simulacao/simular.gd
+Diretório de trabalho: raiz do projeto `ecosurvivors` (necessário porque os comandos usam `--path .`).
+Ambiente: XDG_DATA_HOME=/tmp/ecosurv-sim-xdg-data; XDG_CONFIG_HOME=/tmp/ecosurv-sim-xdg-config; XDG_CACHE_HOME=/tmp/ecosurv-sim-xdg-cache
+Nota: stdout e stderr foram redirecionados juntos para arquivos temporários durante a execução e transcritos abaixo sem editar o conteúdo de cada saída. O código de saída foi 0 em ambas as execuções. As mensagens de encerramento sobre ObjectDB/recursos permanecem registradas.
+
+EXECUÇÃO 1 — VITÓRIA
+Comando: env XDG_DATA_HOME=/tmp/ecosurv-sim-xdg-data XDG_CONFIG_HOME=/tmp/ecosurv-sim-xdg-config XDG_CACHE_HOME=/tmp/ecosurv-sim-xdg-cache /home/danielc/.local/opt/godot-4.3/Godot_v4.3-stable_linux.x86_64 --headless --path . --fixed-fps 60 -s res://tests/simulacao/simular.gd -- modo=certo semente=1
+Código de saída: 0
+Saída capturada (stdout + stderr):
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+SIMULACAO modo=certo seg=310 semente=1
+PERFIL teste=true arquivo=user://perfil_teste.json personagem=gari arma=vassoura pet= bonus={ "velocidade": 0, "ima": 0, "area": 0, "dano": 0, "cadencia": 0, "xp": 0, "poluicao_escape": 0, "poluicao_max": 0, "rerolls": 0 }
+[ 30.0s] residuos=46 nivel=1 poluicao=0 triagens=0 acertos=0/0 destruidos=2 escapes={  } | ms/quadro medio=0.53 max=67.82
+[ 60.0s] residuos=10 nivel=6 poluicao=2 triagens=5 acertos=15/15 destruidos=84 escapes={ "encostou": 2 } | ms/quadro medio=0.62 max=69.16
+  [ 90.0s] chefe sacolao apareceu (vida 200)
+[ 90.1s] residuos=31 nivel=6 poluicao=2 triagens=5 acertos=15/15 destruidos=184 escapes={ "encostou": 2 } | ms/quadro medio=1.23 max=12.64
+  [113.6s] chefe sacolao DERROTADO
+[120.1s] residuos=28 nivel=10 poluicao=6 triagens=9 acertos=27/27 destruidos=312 escapes={ "encostou": 2 } | ms/quadro medio=0.86 max=52.41
+[150.1s] residuos=46 nivel=13 poluicao=6 triagens=12 acertos=39/39 destruidos=528 escapes={ "encostou": 2 } | ms/quadro medio=0.75 max=29.75
+  [180.0s] chefe pneu_rolante apareceu (vida 280)
+[180.1s] residuos=71 nivel=14 poluicao=6 triagens=13 acertos=43/43 destruidos=738 escapes={ "encostou": 2 } | ms/quadro medio=0.93 max=26.68
+  [206.6s] chefe pneu_rolante DERROTADO
+[210.1s] residuos=83 nivel=16 poluicao=6 triagens=15 acertos=51/51 destruidos=1141 escapes={ "encostou": 2 } | ms/quadro medio=1.38 max=25.91
+[240.1s] residuos=58 nivel=17 poluicao=6 triagens=16 acertos=55/55 destruidos=1582 escapes={ "encostou": 2 } | ms/quadro medio=1.32 max=17.98
+  [270.0s] chefe ilha_de_lixo apareceu (vida 450)
+[270.1s] residuos=140 nivel=18 poluicao=6 triagens=17 acertos=60/60 destruidos=2109 escapes={ "encostou": 2 } | ms/quadro medio=1.74 max=22.22
+FIM: VITORIA em 300.0s
+RESUMO modo=certo semente=1 tempo=300 vitoria=sim nivel=19 triagens=18 perfeitas=17 respostas=65 acertos=64 taxa=98% t_resp=0.78 combo_max=62 poluicao=11 (triagem 4) destruidos=2777 escapes={ "encostou": 3 } dourados=4/4 moedas=227
+  armas={ "rede_arrasto": 1, "mangueira": 1, "furacao": 1 } acerto_por_minuto=["100%", "100%", "100%", "100%", "90%"]
+  habilidades de chefe que acertaram o bot=3 (poluicao 4.0)
+  chefes derrotados=["sacolao", "pneu_rolante"] afundados=[] bueiros=3 tampinhas=196 ecopontos=7 itens=["luva rara", "relogio comum", "cofrinho comum", "relogio comum", "chinelo epica", "cofrinho comum", "chinelo lendaria"] raridades={ "rara": 10, "epica": 4, "incomum": 10, "comum": 8, "evolucao": 3, "lendaria": 2 }
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2284)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:604)
+
+EXECUÇÃO 2 — DERROTA
+Comando: env XDG_DATA_HOME=/tmp/ecosurv-sim-xdg-data XDG_CONFIG_HOME=/tmp/ecosurv-sim-xdg-config XDG_CACHE_HOME=/tmp/ecosurv-sim-xdg-cache /home/danielc/.local/opt/godot-4.3/Godot_v4.3-stable_linux.x86_64 --headless --path . --fixed-fps 60 -s res://tests/simulacao/simular.gd -- modo=aleatorio semente=1
+Código de saída: 0
+Saída capturada (stdout + stderr):
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+SIMULACAO modo=aleatorio seg=310 semente=1
+PERFIL teste=true arquivo=user://perfil_teste.json personagem=gari arma=vassoura pet= bonus={ "velocidade": 0, "ima": 0, "area": 0, "dano": 0, "cadencia": 0, "xp": 0, "poluicao_escape": 0, "poluicao_max": 0, "rerolls": 0 }
+[ 30.0s] residuos=46 nivel=1 poluicao=0 triagens=0 acertos=0/0 destruidos=2 escapes={  } | ms/quadro medio=0.52 max=58.48
+[ 60.0s] residuos=21 nivel=5 poluicao=54 triagens=4 acertos=0/12 destruidos=69 escapes={ "encostou": 6 } | ms/quadro medio=0.49 max=18.77
+  [ 90.0s] chefe sacolao apareceu (vida 200)
+[ 90.1s] residuos=59 nivel=7 poluicao=78 triagens=6 acertos=0/18 destruidos=152 escapes={ "encostou": 6 } | ms/quadro medio=0.94 max=19.03
+FIM: DERROTA em 113.7s
+RESUMO modo=aleatorio semente=1 tempo=114 vitoria=nao nivel=8 triagens=7 perfeitas=0 respostas=21 acertos=1 taxa=5% t_resp=0.78 combo_max=1 poluicao=100 (triagem 80) destruidos=232 escapes={ "encostou": 15 } dourados=0/1 moedas=11
+  armas={ "vassoura": 2, "rede": 3, "jato": 2 } acerto_por_minuto=["0%", "11%"]
+  habilidades de chefe que acertaram o bot=2 (poluicao 0.0)
+  chefes derrotados=[] afundados=[] bueiros=1 tampinhas=6 ecopontos=0 itens=[] raridades={ "incomum": 2, "comum": 4, "epica": 1, "rara": 1 }
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2284)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:604)
+
+REPETIÇÃO PARA VERIFICAR DETERMINISMO
+As duas chamadas abaixo repetem os comandos anteriores, com a mesma versão, modo e semente. Ambas terminaram com código 0. Os valores de resposta, Poluição, progresso e chefes derrotados variaram na repetição de modo=certo; a derrota por Poluição permaneceu, mas o tempo também variou em modo=aleatorio. As saídas abaixo são capturas reais separadas, não são logs das execuções históricas que produziram os valores anteriormente registrados no GDD.
+
+REPETIÇÃO DO MESMO COMANDO — modo=certo
+Comando: env XDG_DATA_HOME=/tmp/ecosurv-sim-xdg-data XDG_CONFIG_HOME=/tmp/ecosurv-sim-xdg-config XDG_CACHE_HOME=/tmp/ecosurv-sim-xdg-cache /home/danielc/.local/opt/godot-4.3/Godot_v4.3-stable_linux.x86_64 --headless --path . --fixed-fps 60 -s res://tests/simulacao/simular.gd -- modo=certo semente=1
+Código de saída: 0
+Saída capturada (stdout + stderr):
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+SIMULACAO modo=certo seg=310 semente=1
+PERFIL teste=true arquivo=user://perfil_teste.json personagem=gari arma=vassoura pet= bonus={ "velocidade": 0, "ima": 0, "area": 0, "dano": 0, "cadencia": 0, "xp": 0, "poluicao_escape": 0, "poluicao_max": 0, "rerolls": 0 }
+[ 30.0s] residuos=46 nivel=1 poluicao=0 triagens=0 acertos=0/0 destruidos=2 escapes={  } | ms/quadro medio=0.52 max=62.23
+[ 60.0s] residuos=11 nivel=7 poluicao=1 triagens=6 acertos=18/18 destruidos=84 escapes={ "encostou": 1 } | ms/quadro medio=0.54 max=55.76
+  [ 90.0s] chefe sacolao apareceu (vida 200)
+[ 90.1s] residuos=32 nivel=7 poluicao=1 triagens=6 acertos=18/18 destruidos=184 escapes={ "encostou": 1 } | ms/quadro medio=1.18 max=9.28
+  [103.1s] chefe sacolao DERROTADO
+[120.1s] residuos=21 nivel=12 poluicao=3 triagens=11 acertos=33/33 destruidos=318 escapes={ "encostou": 3 } | ms/quadro medio=0.78 max=44.89
+[150.1s] residuos=63 nivel=13 poluicao=3 triagens=12 acertos=37/37 destruidos=510 escapes={ "encostou": 3 } | ms/quadro medio=0.84 max=29.58
+  [180.0s] chefe pneu_rolante apareceu (vida 280)
+[180.1s] residuos=66 nivel=14 poluicao=3 triagens=13 acertos=41/41 destruidos=742 escapes={ "encostou": 3 } | ms/quadro medio=1.13 max=24.06
+  [209.8s] chefe pneu_rolante DERROTADO
+[210.1s] residuos=74 nivel=16 poluicao=9 triagens=15 acertos=49/49 destruidos=1149 escapes={ "encostou": 3 } | ms/quadro medio=1.41 max=27.17
+[240.1s] residuos=86 nivel=17 poluicao=9 triagens=16 acertos=53/53 destruidos=1553 escapes={ "encostou": 3 } | ms/quadro medio=1.42 max=18.04
+  [270.0s] chefe ilha_de_lixo apareceu (vida 450)
+[270.1s] residuos=100 nivel=18 poluicao=9 triagens=17 acertos=58/58 destruidos=2148 escapes={ "encostou": 3 } | ms/quadro medio=1.89 max=17.28
+  [294.3s] chefe ilha_de_lixo DERROTADO
+FIM: VITORIA em 300.0s
+RESUMO modo=certo semente=1 tempo=300 vitoria=sim nivel=19 triagens=18 perfeitas=18 respostas=63 acertos=63 taxa=100% t_resp=0.78 combo_max=63 poluicao=10 (triagem 0) destruidos=2771 escapes={ "encostou": 4 } dourados=5/5 moedas=291
+  armas={ "rede_arrasto": 1, "mangueira": 1, "furacao": 1 } acerto_por_minuto=["100%", "100%", "100%", "100%", "100%"]
+  habilidades de chefe que acertaram o bot=0 (poluicao 0.0)
+  chefes derrotados=["sacolao", "pneu_rolante", "ilha_de_lixo"] afundados=[] bueiros=4 tampinhas=197 ecopontos=8 itens=["luva incomum", "relogio comum", "cofrinho comum", "relogio comum", "chinelo epica", "cofrinho comum", "chinelo lendaria", "cofrinho comum"] raridades={ "rara": 12, "epica": 4, "incomum": 8, "comum": 8, "evolucao": 3, "lendaria": 2 }
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2284)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:604)
+
+REPETIÇÃO DO MESMO COMANDO — modo=aleatorio
+Comando: env XDG_DATA_HOME=/tmp/ecosurv-sim-xdg-data XDG_CONFIG_HOME=/tmp/ecosurv-sim-xdg-config XDG_CACHE_HOME=/tmp/ecosurv-sim-xdg-cache /home/danielc/.local/opt/godot-4.3/Godot_v4.3-stable_linux.x86_64 --headless --path . --fixed-fps 60 -s res://tests/simulacao/simular.gd -- modo=aleatorio semente=1
+Código de saída: 0
+Saída capturada (stdout + stderr):
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+SIMULACAO modo=aleatorio seg=310 semente=1
+PERFIL teste=true arquivo=user://perfil_teste.json personagem=gari arma=vassoura pet= bonus={ "velocidade": 0, "ima": 0, "area": 0, "dano": 0, "cadencia": 0, "xp": 0, "poluicao_escape": 0, "poluicao_max": 0, "rerolls": 0 }
+[ 30.0s] residuos=46 nivel=1 poluicao=0 triagens=0 acertos=0/0 destruidos=2 escapes={  } | ms/quadro medio=0.49 max=73.92
+[ 60.0s] residuos=21 nivel=5 poluicao=54 triagens=4 acertos=0/12 destruidos=69 escapes={ "encostou": 6 } | ms/quadro medio=0.51 max=23.73
+  [ 90.0s] chefe sacolao apareceu (vida 200)
+[ 90.1s] residuos=59 nivel=7 poluicao=78 triagens=6 acertos=0/18 destruidos=152 escapes={ "encostou": 6 } | ms/quadro medio=0.97 max=21.99
+FIM: DERROTA em 114.6s
+RESUMO modo=aleatorio semente=1 tempo=115 vitoria=nao nivel=8 triagens=7 perfeitas=0 respostas=21 acertos=1 taxa=5% t_resp=0.78 combo_max=1 poluicao=100 (triagem 80) destruidos=236 escapes={ "encostou": 13 } dourados=0/1 moedas=11
+  armas={ "vassoura": 2, "rede": 3, "jato": 2 } acerto_por_minuto=["0%", "11%"]
+  habilidades de chefe que acertaram o bot=2 (poluicao 0.0)
+  chefes derrotados=[] afundados=[] bueiros=1 tampinhas=6 ecopontos=0 itens=[] raridades={ "incomum": 2, "comum": 4, "epica": 1, "rara": 1 }
+

@@ -121,7 +121,7 @@ Godot_v4.3-stable_win64_console.exe --headless --path . --fixed-fps 60 -s res://
 ```
 
 - `modo=certo` (responde a lixeira certa em 0,8 s, com 10% de erro nos itens ambíguos), `modo=aleatorio` (lixeira qualquer em 0,8 s) ou `modo=lento` (deixa o tempo estourar).
-- `semente=N` repete a mesma partida; `seg=N` limita o tempo (padrão 310). No fim sai uma linha `RESUMO` (vitória, triagens, perfeitas, taxa de acerto, tempo de resposta, Poluição total e da triagem, escapes, dourados, moedas).
+- `semente=N` define a semente do gerador do bot e dos sistemas explicitamente semeados pela simulação. Outros geradores podem permanecer fora desse controle; portanto, a semente não garante a repetição integral dos eventos e das estatísticas. `seg=N` limita o tempo (padrão 310). No fim sai uma linha `RESUMO` (vitória, triagens, perfeitas, taxa de acerto, tempo de resposta, Poluição total e da triagem, escapes, dourados, moedas).
 - `estresse=300` mantém 300 itens vivos e desliga a Poluição (teste de desempenho).
 - Capturas (sem `--headless`): `captura_triagem=130` → `docs/arte/captura_triagem.png`; `captura_combate=200` → `docs/arte/captura_combate.png`; `captura_evolucao=75` → `docs/arte/captura_evolucao.png`.
 - Capturas da Etapa 2 (sem `--headless`, com `--position 320,180`): `captura_etapa2=chefe captura_seg=20` → `docs/arte/captura_chefe.png`; `captura_etapa2=ecoponto` → `captura_ecoponto.png`; `captura_etapa2=cartas_raridade` → `captura_cartas_raridade.png`. O bot também vai até o bueiro e até o ecoponto que consegue pagar (igual em todos os modos), e o fim imprime chefes, bueiros, tampinhas, itens e raridades.

@@ -10,7 +10,8 @@ extends SceneTree
 ##   certo     -> responde a lixeira certa em ~0,8 s, com ~10% de erro "humano" nos ambíguos
 ##   aleatorio -> aperta uma lixeira qualquer em ~0,8 s (quem não sabe separar)
 ##   lento     -> não responde: deixa o tempo de cada item estourar
-## semente=N repete a mesma partida (marés, spawns, cartas e triagens).
+## semente=N define a semente do bot e dos sistemas explicitamente semeados; não garante
+## repetição integral dos eventos e estatísticas, pois há outras fontes de aleatoriedade.
 ## No fim imprime uma linha "RESUMO ..." (tempo, vitória, acertos, poluição...).
 ## --fixed-fps 60 faz cada quadro valer 1/60 s, então 300 s de jogo rodam o mais rápido
 ## que a CPU deixar, e o tempo real por quadro mede o custo do jogo.

@@ -3,7 +3,7 @@
 > **Disciplina:** Desenvolvimento de Jogos Digitais · Prof. Tiago Ruiz de Castro
 > **Instituição:** Univassouras Maricá · Engenharia de Software, 7º período · Avaliação P2 (Desafio P2)
 > **Tema:** 03 · Meio ambiente e cidade limpa
-> **Versão do documento:** 0.1 (2026-11-19) · Documento em revisão; as seções foram desenvolvidas em etapas e mantêm pendências de confirmação e validação indicadas no texto.
+> **Versão do documento:** 0.1 (2026-11-26) · Documento em revisão; as seções foram desenvolvidas em etapas e mantêm pendências de confirmação e validação indicadas no texto.
 
 | # | Integrante | Papel principal |
 |---|---|---|
@@ -489,7 +489,7 @@ As correspondências abaixo foram verificadas por inspeção estática dos scrip
 | R12 | Cartas, melhorias e recompensas | §§6–8 | `scripts/sistemas/upgrades.gd` (`oferecer_rodada`, `escolher`, `aplicar`, `evoluir`, `fundir`); `scripts/config/upgrades.gd`, `scripts/config/recompensas.gd`, `scripts/config/meta.gd`; `scripts/ui/tela_cartas.gd`; `scripts/sistemas/moedas.gd`, `scripts/sistemas/loja.gd`; `scripts/autoload/perfil.gd` | **Implementado — identificado estaticamente.** O resultado da triagem determina opções/rodadas de carta; sistemas aplicam melhorias e recompensas. Loja e meta-progressão persistem pelo Perfil. Balanceamento e experiência de uso não verificados. |
 | R13 | Ondas e etapas temporais | §§6–7, 10 | `scripts/config/partida.gd` (`DURACAO_PARTIDA_SEG`, `NUM_ETAPAS`); `scripts/config/ondas.gd`; `scripts/sistemas/partida.gd` (`etapa_por_tempo`); `scripts/sistemas/ondas.gd` (`_process`, `_atualizar_mare`, `itens_liberados`) | **Implementado — identificado estaticamente.** Configuração e sistema descrevem cinco etapas temporais na mesma arena, marés e aumento de densidade/resistência. Execução e curva de dificuldade não foram avaliadas. |
 | R14 | Aparecimento, ataques e consequências dos chefes | §§6–7, 9–10 | `scripts/config/chefes.gd`; `scripts/sistemas/chefes.gd` (`_process`, `surgir`, `avancar`, `_afundar`, `_on_chefe_derrotado`); `scripts/entidades/chefe.gd` (`_physics_process`, `usar_habilidade`); `scripts/entidades/perigo.gd`; `scripts/ui/barra_chefe.gd` | **Implementado — identificado estaticamente.** Três chefes são agendados; há temporizador, habilidades/avisos, derrota e afundamento com consequências/recompensas configuradas. Apresentação em partida não observada. |
-| R15 | Condições de vitória e derrota | §§4, 6 | `scripts/config/partida.gd`; `scripts/sistemas/partida.gd` (`_process`, `somar_poluicao`, `terminar`); `scripts/config/cenas.gd` (`RESULTADO`); `scripts/ui/resultado.gd` | **Implementado — identificado estaticamente.** O relógio encerra por vitória ao atingir duração; o limite de Poluição encerra por derrota e encaminha ao resultado. Fluxo real não executado nesta etapa. |
+| R15 | Condições de vitória e derrota | §§4, 6, 14 | `scripts/config/partida.gd`; `scripts/sistemas/partida.gd` (`_process`, `somar_poluicao`, `terminar`); `scripts/config/cenas.gd` (`RESULTADO`); `scripts/ui/resultado.gd`; `docs/testes/simulacoes_automatizadas_2026-11-26.txt` | **Implementado — simulações automatizadas executadas; implementação identificada estaticamente.** Com Godot 4.3 e semente 1, as duas execuções `modo=certo` terminaram em vitória aos 300 s e as duas `modo=aleatorio` terminaram em derrota por Poluição (113,7 s e 114,6 s). As estatísticas variaram entre execuções do mesmo modo/semente; consulte §14.1 e o arquivo de evidências. Validação gráfica manual e observação de participantes iniciando e concluindo partidas sem ajuda permanecem pendentes; as simulações não são testes de usabilidade ou avaliação educacional. |
 | R16 | HUD, menus, telas e feedback | §§2, 6, 11 | `cenas/menu.tscn`, `cenas/instrucoes.tscn`, `cenas/jogo.tscn`, `cenas/hud.tscn`, `cenas/triagem.tscn`, `cenas/tela_cartas.tscn`, `cenas/pausa.tscn`, `cenas/resultado.tscn`, `cenas/selecao.tscn`, `cenas/loja.tscn`, `cenas/album.tscn`; scripts correspondentes em `scripts/ui/` | **Parcial — identificado estaticamente.** Cenas, scripts e conexões para telas e feedback estão presentes; inspeção estática não comprova que todas as telas/transições estejam livres de erro ou legíveis em build. |
 | R17 | Persistência do perfil | §§8, 12 | `scripts/autoload/perfil.gd` (`carregar`, `salvar`, `registrar_acerto_item`); `scripts/config/meta.gd` (`ARQUIVO_PERFIL`); `project.godot` (autoload `Perfil`) | **Implementado — identificado estaticamente.** Perfil local em `user://perfil.json`; há caminho separado para testes. Gravação/recuperação real não executada nesta etapa. |
 | R18 | Telemetria e armazenamento da partida | §§3, 12 | `scripts/autoload/telemetria.gd` (`_on_triagem_resposta`, `finalizar`, `resumo_partida`, `para_dicionario`, `exportar_json`); `scripts/config/meta.gd` (`PASTA_PARTIDAS`); `scripts/ui/resultado.gd`; `project.godot` (autoload `Telemetria`) | **Configurado — execução não verificada.** Código agrega registros e tenta exportar JSON local em `user://partidas/`; resultado exibe um subconjunto. Arquivo efetivamente gravado não foi confirmado nesta etapa. |
@@ -506,12 +506,24 @@ Esta tabela não substitui execução da build, playtests externos, análise de 
 
 A validação proposta deve verificar se participantes conseguem classificar os resíduos apresentados e examinar se o desempenho em imagens fora do jogo difere antes e depois de jogar. A hipótese de mudança e as métricas previstas estão na §3.4. Nenhuma coleta ou sessão com participantes foi realizada; participantes, datas, respostas e resultados permanecem [PENDENTE — validar em teste].
 
-O plano distingue três atividades que respondem a perguntas diferentes:
+O plano distingue quatro atividades que respondem a perguntas diferentes:
 
 - **Testes técnicos:** verificar regras e componentes do código com GUT e conferir a abertura e o fluxo da build conforme o README. Na execução de 26/11/2026, o Godot 4.3 importou os recursos em modo headless e o GUT 9.3.1 aprovou 278/278 testes (30 scripts, 33.777 asserts). O carregamento headless da cena principal terminou com código 0. A execução do GUT registrou 2 avisos, nós órfãos e recursos ainda em uso no encerramento; os detalhes e a limitação de ambiente estão descritos na §12.6. Esses resultados técnicos não substituem avaliação com pessoas nem confirmação gráfica/manual.
-- **Simulação automatizada:** o bot documentado em `tests/simulacao/simular.gd` percorreu os modos `certo` e `aleatorio`, ambos com semente 1. No modo `certo`, a partida simulada terminou em vitória aos 300 s (63/64 respostas; 17 triagens perfeitas; Poluição 35; dois chefes derrotados). No modo `aleatorio`, terminou em derrota por Poluição aos 107,4 s (2/21 respostas corretas; Poluição 100). Esses resultados demonstram os caminhos de encerramento sob as regras do bot e a semente usada; não são playtests, amostra de usuários nem evidência de aprendizagem ou balanceamento geral.
+- **Simulação automatizada:** o bot de `tests/simulacao/simular.gd` foi executado duas vezes por modo, com Godot `4.3.stable.official.77dcf97d8`, `--fixed-fps 60` e semente 1. Os quatro comandos completos, executados com diretório de trabalho na raiz do projeto `ecosurvivors`, foram:
+
+  ```sh
+  env XDG_DATA_HOME=/tmp/ecosurv-sim-xdg-data XDG_CONFIG_HOME=/tmp/ecosurv-sim-xdg-config XDG_CACHE_HOME=/tmp/ecosurv-sim-xdg-cache /home/danielc/.local/opt/godot-4.3/Godot_v4.3-stable_linux.x86_64 --headless --path . --fixed-fps 60 -s res://tests/simulacao/simular.gd -- modo=certo semente=1
+  env XDG_DATA_HOME=/tmp/ecosurv-sim-xdg-data XDG_CONFIG_HOME=/tmp/ecosurv-sim-xdg-config XDG_CACHE_HOME=/tmp/ecosurv-sim-xdg-cache /home/danielc/.local/opt/godot-4.3/Godot_v4.3-stable_linux.x86_64 --headless --path . --fixed-fps 60 -s res://tests/simulacao/simular.gd -- modo=aleatorio semente=1
+  env XDG_DATA_HOME=/tmp/ecosurv-sim-xdg-data XDG_CONFIG_HOME=/tmp/ecosurv-sim-xdg-config XDG_CACHE_HOME=/tmp/ecosurv-sim-xdg-cache /home/danielc/.local/opt/godot-4.3/Godot_v4.3-stable_linux.x86_64 --headless --path . --fixed-fps 60 -s res://tests/simulacao/simular.gd -- modo=certo semente=1
+  env XDG_DATA_HOME=/tmp/ecosurv-sim-xdg-data XDG_CONFIG_HOME=/tmp/ecosurv-sim-xdg-config XDG_CACHE_HOME=/tmp/ecosurv-sim-xdg-cache /home/danielc/.local/opt/godot-4.3/Godot_v4.3-stable_linux.x86_64 --headless --path . --fixed-fps 60 -s res://tests/simulacao/simular.gd -- modo=aleatorio semente=1
+  ```
+
+  Os comandos aparecem na ordem das duas execuções iniciais (`certo`, `aleatorio`) e de suas repetições (`certo`, `aleatorio`). Cada execução terminou com código de saída 0. No modo `certo`, ambas terminaram em vitória aos 300 s: a primeira teve 65 respostas/64 acertos, 18 triagens (17 perfeitas), Poluição total 11 (4 da triagem) e dois chefes derrotados; a repetição teve 63/63 respostas corretas, 18 triagens perfeitas, Poluição total 10 (nenhuma da triagem) e três chefes derrotados. No modo `aleatorio`, ambas terminaram em derrota por Poluição: a primeira aos 113,7 s e a repetição aos 114,6 s; as duas tiveram 21 respostas, 1 acerto, 7 triagens e Poluição 100 (80 da triagem). As saídas integrais, com mensagens de encerramento sobre ObjectDB/recursos ainda referenciados, estão em `docs/testes/simulacoes_automatizadas_2026-11-26.txt`.
+
 - **Testes de usabilidade:** observar se pessoas conseguem entender instruções, mover o personagem, começar uma partida, responder na triagem e interpretar feedback sem ajuda. Registrar dificuldades e pontos de confusão, sem tratar isso como medida de aprendizagem.
 - **Avaliação externa do objetivo educacional:** aplicar a atividade de classificação com imagens antes e depois de duas partidas, como previsto nas §§1.5 e 3.4. A telemetria do jogo complementa a descrição do comportamento durante a partida, mas, isoladamente, não prova aprendizagem ou transferência para o descarte real.
+
+Os resultados históricos registrados anteriormente nesta seção (63/64 respostas, Poluição 35 e derrota aos 107,4 s, entre outros valores) divergem das quatro execuções atuais. Não há logs antigos no repositório que permitam reconstruir aqueles comandos ou identificar a causa exata da diferença. Além disso, repetir agora os mesmos comandos, modo e semente produziu estatísticas diferentes. A semente é aplicada ao bot e a sistemas específicos, mas a inspeção estática também encontrou chamadas ao gerador global, por exemplo na distribuição de gemas em `scripts/sistemas/gemas.gd`; isso é uma possível fonte de variação, mas não foi isolado como causa única. Portanto, os registros atuais comprovam os resultados finais de vitória/derrota nestas execuções, mas não uma repetibilidade determinística das métricas. Estes resultados não são playtests, não demonstram compreensão do jogo, usabilidade, aprendizagem ou balanceamento geral. A validação gráfica manual e a observação de participantes iniciando e concluindo partidas sem ajuda continuam [PENDENTE — validar em execução/teste].
 
 ### 14.2 Participantes e materiais previstos
 
@@ -588,7 +600,7 @@ Conforme `CREDITOS.md` e `docs/arte/creditos-arte.md`, os recursos incluem arte 
 
 ---
 
-## Anexo A: checklist da rubrica (16 itens, 0,5 cada)
+## Matriz de avaliação da rubrica P2 (16 itens, 0,5 cada)
 
 | Item | Critério (texto oficial, slide 14) | Onde | Situação |
 |---|---|---|---|
@@ -600,28 +612,191 @@ Conforme `CREDITOS.md` e `docs/arte/creditos-arte.md`, os recursos incluem arte 
 | 06 | Mundo, fases, arte e áudio, com origem dos assets | §9, §10, §11, CREDITOS.md | Parcialmente atendido documentalmente — mundo, level design, arte, interface, áudio e origens declaradas estão descritos; conferência individual de assets/licenças e validação de apresentação em execução permanecem pendentes. |
 | 07 | Arquitetura técnica e passo a passo para executar | §12 + README | Atende documentalmente — tecnologias, módulos e procedimento de execução/testes estão descritos; execução real da build continua [PENDENTE — validar em execução]. |
 | 08 | Testes com alguém de fora, métricas, riscos e créditos | §14, §15, §16 | Parcial — métricas propostas e registros/créditos existem; teste externo, resultados, riscos finais e dados completos da equipe seguem pendentes. |
-| 09 | Executa seguindo o README, sem erro | jogo + README | Pendente — execução não verificada nesta auditoria documental. |
-| 10 | Ciclo completo: começa, tem objetivo e termina | jogo | Parcial — cenas e fluxo de início, partida e resultado foram identificados estaticamente; funcionamento do início ao fim não foi observado em execução. |
+| 09 | Executa seguindo o README, sem erro | jogo + README | Parcial — importação headless, abertura headless da cena principal, suíte GUT e simulações automatizadas de vitória/derrota terminaram com código 0 ou resultado esperado; não houve validação gráfica manual completa nem comprovação de que um usuário seguiu integralmente o procedimento do README. Testes técnicos não comprovam compreensão ou eficácia educacional. **Estimativa: 0,25.** |
+| 10 | Ciclo completo: começa, tem objetivo e termina | jogo | Parcial — as simulações automatizadas registradas na §14.1 percorreram os encerramentos por vitória e derrota; não houve validação gráfica manual completa nem observação de uma pessoa compreendendo o objetivo e iniciando/terminando uma partida sem ajuda. |
 | 11 | Mecânica central implementada e atacando o problema | §§4–6, §13 + código | Parcial — triagem, feedback e relações de implementação estão identificados estaticamente (R05–R11, R20); execução e contribuição para impacto educacional não foram validadas. |
 | 12 | Retorno ao jogador, tela inicial e instruções | jogo | Parcial — cenas e componentes de menu, instruções e feedback foram identificados estaticamente; apresentação/funcionamento na build não foi verificado. |
 | 13 | Dificuldade crescente implementada | jogo · scripts/config/ondas.gd | Parcial — parâmetros progressivos e seu uso no sistema de ondas estão presentes no código; comportamento da build não foi executado/verificado nesta etapa. |
 | 14 | Rastreabilidade confere: a seção 13 bate com o código | §13 + código | Parcial — a seção 13 contém R01–R22 com referências a arquivos e funções identificados estaticamente; isso demonstra correspondência documental, mas não comprova execução, telemetria gravada, áudio ouvido, acessibilidade ou impacto. R18–R21 têm limites de verificação explicitados e R22 permanece pendente de evidência externa. |
 | 15 | Código organizado: responsabilidades, nomes, parâmetros | código | Parcial — há separação entre cenas, sistemas, entidades, UI e configurações; revisão técnica integral e manutenção/duplicação ainda precisam ser avaliadas. |
-| 16 | Evidências: vídeo e, em motor visual, prints dos grafos | vídeo de 1 a 3 min; Anexos A–B | Pendente — não foi localizado vídeo de gameplay de 1–3 minutos. Há capturas em `docs/arte/`, mas ainda não constituem um conjunto selecionado, legendado e relacionado aos critérios. O Anexo B abaixo registra o inventário e as lacunas; o Anexo A é a matriz e não contém trechos de código selecionados/legendados. Proveniência/versão das capturas também precisa ser confirmada. |
+| 16 | Evidências: vídeo e, em motor visual, prints dos grafos | vídeo de 1 a 3 min; Anexos A–B | Não atende — o Anexo A contém trechos de GDScript e o Anexo B contém seis capturas reais selecionadas e legendadas. Ainda não foi localizado o vídeo de gameplay de 1–3 minutos; a validação da build de entrega e o teste externo também permanecem pendentes. As capturas não comprovam, por si só, execução sem erro ou eficácia educativa. **Estimativa: 0,00, mantida pela ausência do vídeo exigido.** |
 
-Cada item: atende (0,5), atende em parte (0,25) ou não atende (0). Total: 8,0.
+Cada item vale: atende (0,50), atende em parte (0,25) ou não atende (0,00); total máximo: 8,00. Estimativa documental atual: 2 itens atendidos (2 × 0,50 = 1,00), 13 parcialmente atendidos (13 × 0,25 = 3,25) e 1 não atendido (1 × 0,00 = 0,00), totalizando **4,25/8,00 pontos**. Esta estimativa não é nota final e não substitui a avaliação do professor.
+
+## Anexo A. Grafos e trechos de código
+
+O projeto utiliza GDScript. Os fragmentos abaixo foram conferidos nos arquivos indicados e mostram partes de sistemas centrais; as explicações delimitam o que cada recorte demonstra e o que depende de outros componentes.
+
+### A1 — Registro das respostas da triagem
+
+**Arquivo:** `scripts/sistemas/triagem.gd`, linhas 284–303.
+
+```gdscript
+func _registrar(cor: String) -> void:
+	var item: Dictionary = itens[indice]
+	var acerto: bool = e_acerto(item, cor)
+	var dourado: bool = bool(item.get("dourado", false))
+	var xp: int = 0
+	if acerto:
+		combo += 1
+		acertos += 1
+		xp = xp_do_acerto(dourado)
+		_xp_triagem += xp
+	else:
+		combo = 0
+		erros_partida[item["id"]] = int(erros_partida.get(item["id"], 0)) + 1
+	Eventos.combo_mudou.emit(combo, Progressao.multiplicador_combo(combo))
+	Eventos.triagem_resposta.emit(_montar_registro(item, cor, acerto, xp))
+	if acerto and dourado:
+		Eventos.dourado_acertado.emit(item, xp)
+	fase = Fase.FEEDBACK
+	tempo_fase = CFG.PAUSA_APOS_ACERTO_SEG if acerto else CFG.PAUSA_APOS_ERRO_SEG
+	_tempo_desde_resposta = 0.0
+```
+
+**Explicação:** a função compara a cor respondida com a categoria do item por meio de `e_acerto`. O acerto incrementa combo e XP; o erro reinicia o combo e registra o item. Em seguida, emite os sinais de combo e resposta e inicia a fase de feedback. A resposta incorreta só se torna Poluição em outro componente que escuta o sinal.
+
+**Figura A1 —** Registro das respostas da triagem: acertos acumulam combo e XP; erros reiniciam o combo e são registrados; o resultado é enviado aos sistemas conectados e a fase de feedback é iniciada.
+
+**Limitações:** o fragmento não mostra a interface que recebe a resposta, a implementação de `e_acerto` e `xp_do_acerto`, nem o consumidor do sinal que aplica a penalidade. Não comprova legibilidade, execução gráfica ou aprendizagem.
+
+### A2 — Condições de encerramento da partida
+
+**Arquivo:** `scripts/sistemas/partida.gd`. Os dois fragmentos a seguir pertencem ao mesmo arquivo, mas não são contíguos.
+
+**Fragmento 1 — relógio e vitória (linhas 71–78):**
+
+```gdscript
+func _process(delta: float) -> void:
+	if not em_andamento:
+		return
+	tempo_decorrido = minf(tempo_decorrido + delta, duracao)
+	_limpar(delta)
+	Eventos.tempo_mudou.emit(tempo_decorrido, duracao - tempo_decorrido)
+	if tempo_decorrido >= duracao:
+		terminar(true)
+```
+
+**Fragmento 2 — Poluição, derrota e finalização (linhas 128–145):**
+
+```gdscript
+func somar_poluicao(valor: float) -> void:
+	if not em_andamento:
+		return
+	poluicao = minf(poluicao + valor, poluicao_max)
+	Eventos.poluicao_mudou.emit(poluicao, poluicao_max)
+	if poluicao >= poluicao_max:
+		terminar(false)
+
+
+func terminar(vitoria: bool) -> void:
+	if not em_andamento:
+		return
+	em_andamento = false
+	get_tree().paused = false # a tela de resultado nunca pode começar pausada
+	Eventos.partida_terminou.emit(vitoria)
+	# deferred: trocar de cena no meio de um sinal de física pode apagar nós ainda em uso
+	if trocar_cena:
+		get_tree().change_scene_to_file.call_deferred(Config.CENAS.RESULTADO)
+```
+
+**Explicação:** o relógio encerra a partida por vitória ao alcançar `duracao`. A Poluição é limitada a `poluicao_max`; ao atingir o limite, a partida termina por derrota. `terminar` impede finalização duplicada, emite o resultado e, se configurado, agenda a tela de resultado.
+
+**Figura A2 —** O relógio encerra a partida em vitória ao alcançar a duração configurada; a Poluição no limite encerra em derrota. O sistema emite o resultado e agenda a tela final.
+
+**Limitações:** a duração e o máximo de Poluição vêm de configuração; este recorte não mostra os valores, todas as origens de Poluição, a tela de resultado nem uma partida controlada por pessoa. As simulações automatizadas estão registradas na §14.1 e não substituem validação manual.
+
+### A3 — Acúmulo de XP e progressão de nível
+
+**Arquivo:** `scripts/sistemas/progressao.gd`, linhas 67–94.
+
+```gdscript
+func _on_residuo_destruido(_dados: Dictionary, posicao: Vector2, _origem: String, xp_item: int) -> void:
+	Eventos.gema_solta.emit(valor_gema(xp_item, combo), posicao)
+	if Coleta.rolar(chance_gema_extra, _rng):
+		Eventos.gema_solta.emit(valor_gema(xp_item, combo), posicao + CFG_ITENS.PENEIRA_DESLOCAMENTO)
+
+
+## Itens: relógio (+XP, soma com a loja) e peneira (gema extra).
+func _on_itens_mudaram(_stacks: Dictionary, bonus: Dictionary) -> void:
+	mult_xp = 1.0 + _xp_loja + float(bonus.get("xp", 0.0))
+	chance_gema_extra = float(bonus.get("gema_extra", 0.0))
+
+
+func _on_combo_mudou(novo: int, _mult: int) -> void:
+	combo = novo
+
+
+func _on_gema_coletada(valor: int) -> void:
+	somar_xp(xp_com_bonus(valor, mult_xp))
+
+
+## O XP só conta quando a gema encosta no jogador (é preciso ir buscar).
+func somar_xp(ganho: int) -> void:
+	xp += ganho
+	while xp >= xp_para_proximo_nivel(nivel):
+		xp -= xp_para_proximo_nivel(nivel)
+		nivel += 1
+		Eventos.nivel_subiu.emit(nivel)
+	Eventos.xp_mudou.emit(xp, xp_para_proximo_nivel(nivel), nivel)
+```
+
+**Explicação:** a destruição de um resíduo emite uma gema cujo valor usa `valor_gema` e o combo; pode haver uma gema adicional conforme `chance_gema_extra`. A coleta soma XP com o multiplicador aplicável. Ao alcançar o limiar do nível, o sistema incrementa o nível e emite `nivel_subiu`.
+
+**Figura A3 —** O sistema emite gemas de XP após a destruição de resíduos. A coleta dessas gemas acrescenta XP ao jogador e, quando o limiar do nível é alcançado, incrementa o nível e emite o evento correspondente.
+
+**Limitações:** o cálculo de `valor_gema`, o movimento/coleta física das gemas e os sistemas que respondem a `nivel_subiu` estão em outros componentes. O fragmento não comprova equilíbrio da progressão, experiência percebida ou eficácia educativa.
 
 ## Anexo B: registro de evidências
 
-Este anexo inventaria materiais localizados no repositório; a presença de um arquivo não comprova, por si só, que ele representa a versão final ou que a funcionalidade foi validada. A origem, versão capturada e relação com a build devem ser confirmadas antes de usar as imagens como evidência formal.
+As seis imagens abaixo são capturas reais já existentes em `docs/arte/`; não foram editadas nesta etapa. As legendas limitam-se ao conteúdo visual. Algumas capturas mostram explicitamente a janela “Lixo Survivors (DEBUG)”; a versão/build e a correspondência com a build de entrega não foram confirmadas. A captura de resultado apresenta uma sessão de 99 s, portanto não comprova a execução do modo padrão de 300 s. As imagens documentam telas e estados representados, mas não substituem o vídeo de gameplay nem, isoladamente, comprovam funcionamento sem erro, usabilidade ou eficácia educativa.
 
-| Evidência | Arquivo localizado | Relação possível com a rubrica | Situação |
+### Figura B1 — Menu inicial
+
+![Figura B1 — Menu inicial do EcoSurvivors, com os botões Jogar, Loja, Álbum, Instruções, Opções e Sair.](arte/captura_menu.png)
+
+**Legenda — Figura B1:** Menu inicial com as opções de navegação visíveis. Relaciona-se à entrada no jogo e à interface inicial; a captura, por si só, não demonstra as transições dos botões.
+
+### Figura B2 — Gameplay em andamento
+
+![Figura B2 — Arena em gameplay, com jogador, resíduos, elementos do cenário e HUD. O título da janela identifica a execução como DEBUG.](arte/captura_arena.png)
+
+**Legenda — Figura B2:** Partida em andamento na arena, com jogador, resíduos, cenário e indicadores de tempo, nível e Poluição. A janela identifica esta captura como “DEBUG”; ela não comprova a configuração da build de entrega.
+
+### Figura B3 — Triagem antes da resposta
+
+![Figura B3 — Tela de triagem antes da resposta, mostrando o item, seu nome e as seis opções de lixeira.](arte/captura_triagem.png)
+
+**Legenda — Figura B3:** Item apresentado para classificação, com nome e seis opções de lixeira. A imagem representa a etapa de escolha antes da resposta; não demonstra o resultado dessa escolha.
+
+### Figura B4 — Feedback após resposta correta
+
+![Figura B4 — Feedback positivo em item dourado, com indicação de JACKPOT e XP, item e opções de lixeira. A janela identifica a execução como DEBUG.](arte/captura_triagem_feedback_positivo.png)
+
+**Legenda — Figura B4:** Tela de triagem em estado positivo, com indicação “DOURADO!” e “JACKPOT! +50 XP”. O estado demonstra o feedback visual mostrado nessa captura para um item dourado; a janela identifica a execução como “DEBUG”.
+
+### Figura B5 — Feedback após timeout
+
+![Figura B5 — Feedback de tempo esgotado: o jogo informa que Jornal é papel, aponta a lixeira azul e exibe a explicação. A janela identifica a execução como DEBUG.](arte/captura_triagem_feedback_negativo.png)
+
+**Legenda — Figura B5:** Após o tempo esgotado, a tela identifica o item como papel, indica a lixeira azul e apresenta uma explicação. Esta captura demonstra o feedback de timeout, não uma resposta incorreta escolhida pelo jogador; a janela identifica a execução como “DEBUG”.
+
+### Figura B6 — Resultado por derrota
+
+![Figura B6 — Tela de resultado por derrota, com estatísticas de triagem, tempo jogado, recompensas e botões de navegação.](arte/captura_resultado.png)
+
+**Legenda — Figura B6:** Resultado de uma partida encerrada por derrota, com título do desfecho, métricas e recompensas. O registro visual mostra 99 s de jogo; não comprova uma partida padrão de 300 s nem identifica por si só a versão/build.
+
+### Inventário e pendências de evidência
+
+| Estado | Arquivos ou evidência | Relação com a rubrica | Observação |
 |---|---|---|---|
-| Capturas de menu, combate, triagem, mapa, chefes e telas de progressão | `docs/arte/captura_*.png` | Itens 10–13 e 16, conforme conteúdo de cada imagem | Arquivos existentes; seleção, legenda, versão/origem e adequação à build atual [PENDENTE — confirmar com os integrantes]. Não comprovam sequência completa nem execução sem erro. |
-| Vídeo de jogabilidade contínua de 1–3 minutos, do início ao resultado | Não localizado nos documentos/arquivos consultados | Itens 9, 10 e 16 | [PENDENTE — produzir e anexar]. |
-| Evidência de execução da versão de entrega e instruções utilizadas | Não localizada como registro de validação nesta auditoria | Itens 9, 10 e 12 | [PENDENTE — validar em execução e registrar]. |
-| Evidência de teste externo, protocolo e resultados anonimizados | Não localizada; protocolo da §14 ainda não executado | Itens 8, 11, 12 e 14 | [PENDENTE — realizar teste e registrar, sem antecipar resultados]. |
-| Trechos de código centrais selecionados e legendados | Não localizados como evidência no Anexo A | Item 16, para implementação textual | [PENDENTE — selecionar e inserir 1–3 trechos curtos que evidenciem mecânicas centrais, sem tratá-los como prova de execução]. |
-| Capturas dos grafos do motor visual | Não se aplica à implementação textual em GDScript | Item 16 | Não aplicável conforme tecnologia documentada; confirmar se não houve uso de grafos visuais na build final: [PENDENTE — confirmar com os integrantes]. |
+| Incorporadas — B1 a B6 | `arte/captura_menu.png`; `arte/captura_arena.png`; `arte/captura_triagem.png`; `arte/captura_triagem_feedback_positivo.png`; `arte/captura_triagem_feedback_negativo.png`; `arte/captura_resultado.png` | Itens 10–13 e 16, conforme o conteúdo visível | Imagens incorporadas e legendadas. Capturas B2, B4 e B5 exibem “DEBUG”; a build de origem não foi confirmada. B6 mostra 99 s. |
+| Existentes, mas não selecionadas | `arte/captura_album.png`; `arte/captura_cartas_raridade.png`; `arte/captura_chefe.png`; `arte/captura_chefe2.png`; `arte/captura_combate.png`; `arte/captura_ecoponto.png`; `arte/captura_etapa1.png`; `arte/captura_evolucao.png`; `arte/captura_evolucoes2.png`; `arte/captura_fusao.png`; `arte/captura_habilidades.png`; `arte/captura_loja.png`; `arte/captura_lote2.png`; `arte/captura_mapa_antigo_noite.png`; `arte/captura_mapa_dia.png`; `arte/captura_mapa_final_dia.png`; `arte/captura_mapa_final_noite.png`; `arte/captura_mapa_noite.png`; `arte/captura_mares.png`; `arte/captura_marica.png`; `arte/captura_monstros.png`; `arte/captura_selecao.png`; `arte/captura_triagem2.png` | Mapas, chefes, cartas, loja, álbum, seleção, combate e outros estados de jogo | Inspecionadas visualmente; não selecionadas para estas seis figuras por redundância ou por não acrescentarem cobertura necessária ao conjunto. A build de origem também não foi confirmada. |
+| Vídeo de gameplay de 1–3 minutos | Não localizado | Itens 9, 10 e 16 | [PENDENTE — produzir e anexar vídeo contínuo do início ao resultado]. |
+| Evidência de execução da versão de entrega seguindo o README | Não localizada como registro de validação | Itens 9, 10 e 12 | [PENDENTE — validar em execução e registrar versão e procedimento]. |
+| Teste externo, protocolo e resultados | Não localizado; protocolo da §14 ainda não executado | Itens 8, 11, 12 e 14 | [PENDENTE — realizar teste e registrar resultados reais, sem antecipá-los]. |
+| Trechos de código centrais | `docs/GDD.md`, Anexo A (Figuras A1–A3) | Item 16 para implementação textual | Inseridos no Anexo A; não substituem vídeo ou capturas de tela. |
+| Grafos de motor visual | Não aplicável à implementação textual em GDScript, conforme documentação atual | Item 16 | Confirmar com os integrantes se a build final não utiliza grafos visuais: [PENDENTE — confirmar com os integrantes]. |
 
-As capturas de `docs/arte/` são materiais existentes e potencialmente úteis, mas não foram promovidas a evidência de build final nesta auditoria documental. Não foram criadas capturas, registros de execução ou resultados nesta revisão.
+O Anexo B agora contém seis capturas reais selecionadas, incorporadas e legendadas. Permanecem pendentes a confirmação da versão/build de origem, especialmente para as capturas marcadas “DEBUG”, e as evidências externas listadas acima. As imagens não foram criadas nem editadas nesta revisão.
